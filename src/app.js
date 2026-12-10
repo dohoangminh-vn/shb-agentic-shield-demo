@@ -115,6 +115,7 @@
     state.selectedAgentKey = null;
     state.opsOutcome = null;
     state.killSwitch = false;
+    state.sessionEvents = [];
     state.customerActionLabel =
       scenId === "normal_day_green" || scenId === "watchlist_night_fp"
         ? "Màn xác nhận chuyển bình thường"
@@ -201,13 +202,13 @@
     el.phoneTimeClock.textContent = inp.timeLabel;
 
     const pillLabels = {
-      STANDARD_CONFIRM: "Chuyển bình thường · 0 cảnh báo",
-      STANDARD_WATCH: "Chuyển bình thường · Không chặn",
-      MILD_REMINDER: "Nhắc nhẹ mức Vàng",
+      STANDARD_CONFIRM: "0 cảnh báo",
+      STANDARD_WATCH: "Không chặn",
+      MILD_REMINDER: "Nhắc nhẹ",
       STRONG_HOLD: "Tạm giữ bảo vệ",
-      NO_SHIELD_LOSS: "Luồng cũ chưa bật Shield",
-      FAIL_OPEN: "Luồng chuẩn (Fail-open)",
-      THROTTLED: "Giới hạn nhắc/ngày",
+      NO_SHIELD_LOSS: "Chưa bật Shield",
+      FAIL_OPEN: "Fail-open 24/7",
+      THROTTLED: "Giới hạn nhắc",
     };
     el.phoneModePill.textContent = pillLabels[ui.mode] || "SHB SAHA";
     el.phoneModePill.className = `phone-status-pill tone-${ui.tone || "neutral"}`;
@@ -320,8 +321,11 @@
       </div>
     `;
     document.getElementById("btnBackToAlert").addEventListener("click", () => {
+      state.opsOutcome = null;
       el.phoneOutcomeView.classList.add("hidden");
       el.phoneResultView.classList.remove("hidden");
+      renderStageAndBridge(state.currentEval);
+      renderOpsScreen(state.currentEval);
     });
 
     renderStageAndBridge(state.currentEval);
@@ -355,7 +359,7 @@
             `Đã chuyển đến ${res.input.receiverName} qua SHB SAHA (0 ma sát).`,
             "Đã xác nhận chuyển tiền thành công",
             ui.mode === "STANDARD_WATCH" ? "Khách đã chuyển · Hậu kiểm sạch" : "Thông suốt",
-            "ALLOW_PASS"
+            "CUSTOMER_SENT"
           );
         }
       });
@@ -381,7 +385,7 @@
             "Mức nghi ít tôn trọng quyền tự quyết sau khi khách đã dừng kiểm tra.",
             "Khách xác nhận vẫn chuyển",
             "Hậu kiểm: Khách tự chuyển",
-            "ALLOW_PASS"
+            "CUSTOMER_SENT"
           );
         }
       });
@@ -416,7 +420,7 @@
       }
     );
     const tone =
-      state.opsOutcome === "ALLOW_PASS" || res.interventionLevel === "NORMAL_PASS"
+      state.opsOutcome === "ALLOW_PASS" || state.opsOutcome === "CUSTOMER_SENT" || res.interventionLevel === "NORMAL_PASS"
         ? "ok"
         : state.opsOutcome === "HOLD_VERIFY" || res.interventionLevel === "STRONG_HOLD" || res.interventionLevel === "NO_SHIELD_BYPASS"
           ? "danger"

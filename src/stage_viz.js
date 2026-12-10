@@ -76,15 +76,19 @@
           ? "Fraud Ops đã giữ · Đang xác minh"
           : opsOutcome === "CUSTOMER_SAFE"
             ? "Khách đã hủy · Tiền an toàn"
-            : evalResult.outputArrowLabel;
+            : opsOutcome === "CUSTOMER_SENT"
+              ? "Khách đã chuyển tiền thành công"
+              : evalResult.outputArrowLabel;
 
     let explainText = evalResult.flowExplanationVi;
     if (opsOutcome === "ALLOW_PASS") {
-      explainText = "Nhân viên Fraud Ops duyệt Cho qua — Không khóa oan: màn hình SHB SAHA bên phải mở ngay để khách chuyển tiền.";
+      explainText = "Nhân viên Fraud Ops duyệt Cho qua — Không khóa oan: màn hình SHB SAHA lập tức mở trạng thái cho phép khách chuyển tiền.";
     } else if (opsOutcome === "HOLD_VERIFY") {
       explainText = "Nhân viên Fraud Ops xác nhận giữ lệnh & gọi xác minh: tiền vẫn nguyên vẹn trong tài khoản khách hàng.";
     } else if (opsOutcome === "CUSTOMER_SAFE") {
       explainText = "Khách hàng chủ động hủy lệnh ngay trên SHB SAHA — bảo vệ trọn vẹn số dư trước khi tiền rời tài khoản.";
+    } else if (opsOutcome === "CUSTOMER_SENT") {
+      explainText = "Khách hàng đã xác nhận và hoàn tất chuyển tiền trực tiếp trên SHB SAHA — trải nghiệm liền mạch 0 ma sát.";
     }
 
     const selectedAgent = selectedKey ? evalResult.agents.find((a) => a.key === selectedKey) : null;
@@ -153,9 +157,9 @@
           ${detailLine}
         </div>
 
-        <!-- Output Arrow Row pointing Right into SHB SAHA -->
+        <!-- Output Arrow Row pointing into SHB SAHA -->
         <div class="flow-output-bridge tone-${flowTone}">
-          <span class="bridge-label">Kết quả đẩy sang màn hình bên phải</span>
+          <span class="bridge-label">Kết quả đẩy ra SHB SAHA</span>
           <div class="bridge-right">
             <span>${escapeHtml(outputArrowText)}</span>
             <svg viewBox="0 0 34 16" width="28" height="14" aria-hidden="true">
