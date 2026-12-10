@@ -9,6 +9,7 @@
   <script defer src="src/scenarios.js"></script>
   <script defer src="src/stage_viz.js"></script>
   <script defer src="src/graph_viz.js"></script>
+  <script defer src="src/tour.js"></script>
   <script defer src="src/app.js"></script>
 </head>
 <body>
@@ -17,72 +18,62 @@
     <header class="top-bar">
       <div class="brand-group">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
             <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#F36F21" stroke="#FFFFFF" stroke-width="1.8"/>
             <path d="M9.2 12.2L11.2 14.2L15.2 10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <div class="brand-text">
-          <span class="brand-title">SHB Agentic Shield</span>
-          <span class="brand-tag">Lớp cảnh báo hành vi người chuyển (Pre-SIMO)</span>
-        </div>
+        <span class="brand-title">SHB Agentic Shield</span>
+        <span class="brand-tag">Cảnh báo hành vi Pre-SIMO · Future Banker 2026</span>
       </div>
-      <div class="brand-pill">Future Banker 2026 · Nhóm 9</div>
+      <button type="button" class="btn-help-tour" id="btnStartTour" title="Xem hướng dẫn 4 bước làm quen giao diện">
+        <span aria-hidden="true">?</span>
+        <span>Hướng dẫn</span>
+      </button>
     </header>
 
-    <!-- Guided Navigation Ribbon with Directional Arrows: 1. Bối cảnh -> 2. 3 Góc nhìn -> 3. 5 Trường hợp -->
-    <section class="guide-ribbon" aria-label="Lộ trình khám phá Demo">
-      <div class="guide-inner">
-        <div class="guide-top-row">
-          <!-- Step 1: Context -->
-          <div class="guide-step guide-context">
-            <span class="step-num">1</span>
-            <div class="step-content">
-              <span class="step-kicker">BỐI CẢNH</span>
-              <span class="step-desc">Lệnh &lt; 10tr (QĐ 2345) &amp; TK nhận chưa lên SIMO</span>
-            </div>
-          </div>
-
-          <div class="guide-arrow" aria-hidden="true">
-            <svg width="26" height="16" viewBox="0 0 26 16" fill="none">
-              <line x1="2" y1="8" x2="19" y2="8" stroke="#F36F21" stroke-width="2.2" stroke-linecap="round"/>
-              <polyline points="14,3 21,8 14,13" stroke="#F36F21" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-
-          <!-- Step 2: 3 Perspectives -->
-          <div class="guide-step guide-views">
-            <span class="step-num">2</span>
-            <div class="step-content">
-              <span class="step-kicker">CHỌN 3 GÓC NHÌN</span>
-              <nav class="view-switcher" aria-label="3 góc nhìn trình diễn">
-                <button type="button" class="view-btn active" data-view="saha" id="btnViewSaha">1. Khách hàng (SHB SAHA)</button>
-                <button type="button" class="view-btn" data-view="ops" id="btnViewOps">
-                  <span>2. Ngân hàng (Fraud Ops)</span>
-                  <span class="badge-dot hidden" id="opsAlertBadge" title="Có hồ sơ chờ duyệt"></span>
-                </button>
-                <button type="button" class="view-btn" data-view="split" id="btnViewSplit">3. Song song</button>
-              </nav>
-            </div>
-          </div>
+    <!-- Single Clean Control Bar (3 Perspectives + Compact 5-Case Stepper) -->
+    <section class="control-bar" aria-label="Điều khiển góc nhìn và trường hợp">
+      <div class="control-inner">
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Góc nhìn</span>
+          <nav class="view-switcher" aria-label="3 góc nhìn trình diễn">
+            <button type="button" class="view-btn active" data-view="saha" id="btnViewSaha">Khách hàng (SAHA)</button>
+            <button type="button" class="view-btn" data-view="ops" id="btnViewOps">
+              <span>Ngân hàng (Fraud Ops)</span>
+              <span class="badge-dot hidden" id="opsAlertBadge" title="Có hồ sơ chờ duyệt"></span>
+            </button>
+            <button type="button" class="view-btn" data-view="split" id="btnViewSplit">Song song</button>
+          </nav>
         </div>
 
-        <!-- Step 3: 5 Cases per Perspective -->
-        <div class="guide-bottom-row">
-          <div class="guide-step-inline">
-            <svg class="guide-branch-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M4 2V11H14" stroke="#F36F21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <polyline points="10,7 15,11 10,15" stroke="#F36F21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="step-num">3</span>
-            <span class="step-kicker">5 TRƯỜNG HỢP XẢY RA:</span>
+        <div class="ctrl-arrow" aria-hidden="true">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none">
+            <line x1="1" y1="7" x2="14" y2="7" stroke="#F36F21" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="10,3 16,7 10,11" stroke="#F36F21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Compact 1-Cluster Stepper for 5 Cases -->
+        <div class="ctrl-group ctrl-stepper-wrap" id="tourTargetScenario">
+          <span class="ctrl-lbl">Trường hợp</span>
+          <div class="scenario-stepper">
+            <button type="button" class="step-arrow-btn" id="btnPrevScenario" aria-label="Trường hợp trước">‹</button>
+            <div class="stepper-menu-wrap">
+              <button type="button" class="stepper-current-btn" id="btnScenarioMenu" aria-expanded="false" aria-haspopup="listbox">
+                <span class="stepper-idx" id="stepperIdxText">4/5</span>
+                <span class="stepper-name" id="stepperNameText">Tạm giữ</span>
+                <span class="stepper-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="stepper-dropdown hidden" id="scenarioDropdown" role="listbox" aria-label="Chọn 1 trong 5 trường hợp"></div>
+            </div>
+            <button type="button" class="step-arrow-btn" id="btnNextScenario" aria-label="Trường hợp tiếp theo">›</button>
           </div>
-          <div class="scenario-tabs" id="scenarioTabs" role="tablist" aria-label="5 trường hợp giao dịch"></div>
         </div>
       </div>
     </section>
 
-    <!-- Main Workspace (Left = Flow / Bank Ops  -->  Right = SHB SAHA Output) -->
+    <!-- Main Workspace (Left = Flow / Fraud Ops  -->  Right = SHB SAHA Output) -->
     <main class="workspace mode-saha" id="mainWorkspace">
       <!-- VIEW 1: Left Flow Panel -> Bridge Arrow -> Right SHB SAHA Phone -->
       <section class="screen-saha" id="screenSaha" aria-label="Góc nhìn 1: Luồng hệ thống và Màn hình SHB SAHA">
@@ -92,17 +83,17 @@
 
           <!-- CENTER BRIDGE ARROW -->
           <div class="stage-bridge-arrow" id="stageBridgeArrow" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-              <line x1="3" y1="14" x2="21" y2="14" class="anim-dash" stroke="currentColor" stroke-width="2.6" stroke-dasharray="4 3"/>
-              <polyline points="15,7 23,14 15,21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <line x1="2" y1="13" x2="19" y2="13" class="anim-dash" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <polyline points="14,7 21,13 14,19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
 
-          <!-- RIGHT: Clean SHB SAHA Mobile Banking Output -->
+          <!-- RIGHT: SHB SAHA Mobile Screen -->
           <div class="phone-column">
             <div class="phone-label-head">
               <span class="phone-kicker">MÀN HÌNH KHÁCH HÀNG · SHB SAHA</span>
-              <span class="phone-status-pill" id="phoneModePill">Cảnh báo bảo vệ</span>
+              <span class="phone-status-pill" id="phoneModePill">Tạm giữ bảo vệ</span>
             </div>
             <div class="phone-device" id="phoneDevice">
               <div class="phone-statusbar">
@@ -111,26 +102,23 @@
               </div>
               <div class="phone-app-header">
                 <div class="phone-app-brand">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#F36F21" stroke="#FFFFFF" stroke-width="1.6"/>
                     <path d="M9.2 12.2L11.2 14.2L15.2 10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                   <span>SHB SAHA</span>
                 </div>
-                <span class="phone-app-sub">Chuyển tiền nhanh 24/7</span>
+                <span class="phone-app-sub">Chuyển tiền 24/7</span>
               </div>
 
-              <!-- Active Customer Screen -->
               <div class="phone-body" id="phoneResultView"></div>
-
-              <!-- Customer Post-Action Confirmation -->
               <div class="phone-body hidden" id="phoneOutcomeView"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 2: BANK FRAUD OPS WORKBENCH -->
+      <!-- VIEW 2: FRAUD OPS WORKBENCH -->
       <section class="screen-ops hidden" id="screenOps" aria-label="Góc nhìn 2: Bàn làm việc Fraud Ops">
         <div class="ops-context-bar" id="opsContextBar"></div>
 
@@ -159,7 +147,7 @@
             <div class="mini-graph-caption" id="miniGraphCaption"></div>
           </div>
 
-          <!-- Column 3: Human Control & Final Decision -->
+          <!-- Column 3: Human Control (Level 1 primary decisions + Level 2 utility row) -->
           <div class="ops-panel ops-control-panel">
             <div class="ops-panel-header">
               <h3>3. Con người quyết định cuối</h3>
@@ -171,21 +159,30 @@
             <div class="ops-actions-group">
               <button type="button" class="ops-btn ops-btn-pass" data-ops-action="ALLOW_PASS">✓ Cho qua — Không khóa oan</button>
               <button type="button" class="ops-btn ops-btn-hold" data-ops-action="HOLD_VERIFY">☎ Xác nhận giữ &amp; Gọi xác minh</button>
-              <button type="button" class="ops-btn ops-btn-ks" id="btnOpsKillSwitch">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
-                </svg>
-                <span id="opsKsBtnText">Bật Ngắt AI (Fail-open TT 53)</span>
-              </button>
             </div>
 
             <div class="ops-log-footer">
               <div class="ops-session-events" id="opsSessionEvents"></div>
-              <button type="button" class="btn-outline-sm" id="btnOpenAuditModal">{ } Xem &amp; Tải Hồ sơ Audit JSON (NĐ 13)</button>
+              <div class="ops-util-links">
+                <button type="button" class="ops-link-btn" id="btnOpsKillSwitch">
+                  <span id="opsKsBtnText">Ngắt AI (Fail-open)</span>
+                </button>
+                <span class="util-sep" aria-hidden="true">·</span>
+                <button type="button" class="ops-link-btn" id="btnOpenAuditModal">Xem Audit JSON (NĐ 13)</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- Single Contextual Next-Step Story Nudge at bottom -->
+      <footer class="next-nudge-bar" id="nextNudgeBar">
+        <span class="nudge-hint" id="nudgeHintText">Gợi ý bước tiếp theo để xem toàn bộ giải pháp:</span>
+        <button type="button" class="nudge-cta" id="btnNextNudge">
+          <span id="nudgeBtnText">Sang Góc nhìn Ngân hàng (Fraud Ops)</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </footer>
     </main>
   </div>
 
